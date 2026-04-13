@@ -1,0 +1,37 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden max-w-4xl mx-auto">
+  <div class="md:flex">
+    <div class="md:w-1/2">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" class="w-full h-full object-cover max-h-96" alt="{{ product.name }}">
+      {% else %}
+        <div class="w-full h-96 bg-gray-100 flex items-center justify-center text-gray-400 text-8xl">🖼️</div>
+      {% endif %}
+    </div>
+    <div class="md:w-1/2 p-8 flex flex-col justify-between">
+      <div>
+        <h1 class="text-3xl font-bold mb-2">{{ product.name }}</h1>
+        <p class="text-gray-500 mb-6">{{ product.description }}</p>
+        {% if product.stock > 0 %}
+          <span class="text-sm bg-green-100 text-green-600 px-3 py-1 rounded-full">✅ In Stock — {{ product.stock }} left</span>
+        {% else %}
+          <span class="text-sm bg-red-100 text-red-500 px-3 py-1 rounded-full">❌ Out of Stock</span>
+        {% endif %}
+      </div>
+      <div class="mt-8">
+        <p class="text-4xl font-bold text-indigo-600 mb-6">${{ product.price }}</p>
+        {% if product.stock > 0 %}
+          <a href="/add/{{ product.id }}/"
+             class="block w-full text-center bg-indigo-600 text-white py-3 rounded-xl hover:bg-indigo-700 text-lg font-semibold">
+            🛒 Add to Cart
+          </a>
+        {% endif %}
+        <a href="/" class="block text-center text-indigo-500 mt-4 hover:underline text-sm">← Back to Products</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
